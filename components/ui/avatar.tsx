@@ -1,4 +1,3 @@
-import { useTheme } from "@/lib/theme/ThemeContext";
 import { cn } from "@/utils/cn";
 import React, { createContext, useContext, useState } from "react";
 import { Image, ImageProps, View, ViewProps } from "react-native";
@@ -14,25 +13,16 @@ interface AvatarProps extends ViewProps {
   className?: string;
 }
 
-export function Avatar({ children, className, style, ...props }: AvatarProps) {
+export function Avatar({ children, className, ...props }: AvatarProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const { colors } = useTheme();
 
   return (
     <AvatarContext.Provider value={{ imageLoaded, setImageLoaded }}>
       <View
         className={cn(
-          "relative flex h-12 w-12 shrink-0 overflow-hidden rounded-full",
+          "relative flex h-12 w-12 shrink-0 overflow-hidden rounded-full bg-charcoal-800 border-2 border-charcoal-700",
           className,
         )}
-        style={[
-          {
-            backgroundColor: colors.card,
-            borderColor: colors.cardBorder,
-            borderWidth: 2,
-          },
-          style,
-        ]}
         {...props}
       >
         {children}
@@ -73,19 +63,19 @@ interface AvatarFallbackProps extends ViewProps {
 export function AvatarFallback({
   className,
   children,
-  style,
   ...props
 }: AvatarFallbackProps) {
   const context = useContext(AvatarContext);
-  const { colors } = useTheme();
 
   if (!context) return null;
   if (context.imageLoaded) return null;
 
   return (
     <View
-      className={cn("absolute inset-0 items-center justify-center", className)}
-      style={[{ backgroundColor: colors.card }, style]}
+      className={cn(
+        "absolute inset-0 items-center justify-center bg-charcoal-800",
+        className,
+      )}
       {...props}
     >
       {children}

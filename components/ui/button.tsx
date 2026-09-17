@@ -1,4 +1,3 @@
-import { useTheme } from "@/lib/theme/ThemeContext";
 import React from "react";
 import {
   Pressable,
@@ -6,7 +5,6 @@ import {
   Text as RNText,
   StyleProp,
   StyleSheet,
-  View,
   ViewStyle,
 } from "react-native";
 
@@ -17,74 +15,60 @@ interface ButtonProps extends PressableProps {
   variant?: "primary" | "secondary" | "ghost" | "destructive" | "outline";
 }
 
+const VARIANT_STYLES: Record<
+  NonNullable<ButtonProps["variant"]>,
+  { style: ViewStyle; textColor: string }
+> = {
+  primary: {
+    style: { backgroundColor: "#D63A63", borderWidth: 0 },
+    textColor: "#F5F5F6",
+  },
+  secondary: {
+    style: { backgroundColor: "#1D1D21", borderWidth: 0 },
+    textColor: "#F5F5F6",
+  },
+  ghost: {
+    style: {
+      backgroundColor: "transparent",
+      borderWidth: 1.5,
+      borderColor: "#2A2A2F",
+    },
+    textColor: "#F5F5F6",
+  },
+  destructive: {
+    style: { backgroundColor: "#DC2626", borderWidth: 0 },
+    textColor: "#F5F5F6",
+  },
+  outline: {
+    style: {
+      backgroundColor: "transparent",
+      borderWidth: 1.5,
+      borderColor: "#3A3A40",
+    },
+    textColor: "#F5F5F6",
+  },
+};
+
+const SIZE_CLASS: Record<NonNullable<ButtonProps["size"]>, string> = {
+  sm: "px-4 py-2",
+  md: "px-6 py-3",
+  lg: "px-8 py-4",
+  icon: "p-2.5",
+};
+
 export const Button: React.FC<ButtonProps> = ({
   children,
   className,
   size,
   variant,
   style,
+  disabled,
   ...props
 }) => {
-  const { colors, isDark } = useTheme();
   const resolvedVariant = variant ?? "primary";
+  const { style: variantStyle, textColor } = VARIANT_STYLES[resolvedVariant];
+  const sizeClass = SIZE_CLASS[size ?? "md"];
 
-  // ── Size ──────────────────────────────────────────────────────────────────
-  const sizeClass = {
-    sm: "px-3 py-1",
-    md: "px-5 py-2",
-    lg: "px-7 py-3",
-    icon: "p-2",
-  }[size ?? "md"];
-
-  // ── Variant inline style ───────────────────────────────────────────────────
-  const variantStyle: ViewStyle = (() => {
-    switch (resolvedVariant) {
-      case "primary":
-        return { backgroundColor: colors.text, borderWidth: 0 };
-      case "secondary":
-        return {
-          backgroundColor: isDark ? "#262626" : "#1f2937",
-          borderWidth: 0,
-        };
-      case "ghost":
-        return {
-          backgroundColor: "transparent",
-          borderWidth: 2,
-          borderColor: colors.borderMuted,
-        };
-      case "destructive":
-        return { backgroundColor: "#dc2626", borderWidth: 0 };
-      case "outline":
-        return {
-          backgroundColor: "transparent",
-          borderWidth: 2,
-          borderColor: colors.border,
-        };
-    }
-  })();
-
-  // ── Text color ─────────────────────────────────────────────────────────────
-  const textColor = (() => {
-    switch (resolvedVariant) {
-      case "primary":
-        return colors.background;
-      case "secondary":
-        return "#ffffff";
-      case "ghost":
-        return colors.text;
-      case "destructive":
-        return "#ffffff";
-      case "outline":
-        return colors.text;
-    }
-  })();
-
-  const showShine =
-    resolvedVariant === "primary" ||
-    resolvedVariant === "secondary" ||
-    resolvedVariant === "destructive";
-
-  // ── Inject text color into child RNText nodes ──────────────────────────────
   const styledChildren = React.Children.map(children, (child) => {
     if (React.isValidElement(child) && child.type === RNText) {
       const childProps = child.props as { style?: object };
@@ -101,21 +85,20 @@ export const Button: React.FC<ButtonProps> = ({
     return child;
   });
 
-  // ── Resolve style prop safely (handles function form from Pressable) ────────
   const resolvedExternalStyle = (
     typeof style === "function" ? undefined : style
   ) as StyleProp<ViewStyle>;
 
   return (
     <Pressable
-      className={`rounded-full overflow-hidden items-center justify-center ${sizeClass} ${className ?? ""}`}
+      disabled={disabled}
+      className={`rounded-xl items-center justify-center flex-row ${sizeClass} ${
+        disabled ? "opacity-40" : "active:opacity-80"
+      } ${className ?? ""}`}
       style={[variantStyle, resolvedExternalStyle]}
       {...props}
     >
-      {showShine ? (
-        <View className="absolute top-0 left-[10%] right-[10%] h-1/2 rounded-b-full bg-white/10" />
-      ) : null}
-      <View className="z-10 items-center justify-center">{styledChildren}</View>
+      {styledChildren}
     </Pressable>
   );
 };

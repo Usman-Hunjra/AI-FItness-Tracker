@@ -1,4 +1,3 @@
-import { useTheme } from "@/lib/theme/ThemeContext";
 import React from "react";
 import { TextInput, TextInputProps, View } from "react-native";
 
@@ -20,29 +19,22 @@ const Input = ({
   ref,
   ...props
 }: InputProps) => {
-  const { colors } = useTheme();
-
   return (
     <View
-      className={`flex-row items-center rounded-full border-2 px-5 ${
-        error ? "border-black/50" : "border-black"
+      className={`flex-row items-center rounded-xl border-[1.5px] bg-charcoal-900 px-4 ${
+        error ? "border-red-500" : "border-charcoal-700"
       } ${containerClassName}`}
-      style={{
-        backgroundColor: colors.inputBg,
-        borderColor: error ? colors.borderMuted : colors.border,
-      }}
     >
-      {leftIcon}
+      {leftIcon ? <View className="mr-2">{leftIcon}</View> : null}
 
       <TextInput
         ref={ref}
-        className={`flex-1 py-4 font-dmsans text-base text-black ${className}`}
-        style={{ color: colors.text }}
-        placeholderTextColor={colors.textMuted}
+        className={`flex-1 py-3.5 font-dmsans text-base text-charcoal-50 ${className}`}
+        placeholderTextColor="#6B6B72"
         {...props}
       />
 
-      {rightIcon}
+      {rightIcon ? <View className="ml-2">{rightIcon}</View> : null}
     </View>
   );
 };

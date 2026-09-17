@@ -1,4 +1,3 @@
-import { useTheme } from "@/lib/theme/ThemeContext";
 import React from "react";
 import { Text, View } from "react-native";
 
@@ -13,26 +12,19 @@ export const MetricCard: React.FC<KeyMetrics> = ({
   value,
   label,
 }) => {
-  const { colors } = useTheme();
-
   return (
-    <View
-      className="border-2 border-black bg-white p-4 flex-1 items-center justify-center rounded-2xl"
-      style={{ borderColor: colors.border, backgroundColor: colors.inputBg }}
-    >
-      <Icon size={36} color={colors.text} />
-      <Text
-        className="text-xl font-dmsans-bold mt-4 mb-1"
-        style={{ color: colors.text }}
-      >
-        {value}
-      </Text>
-      <Text
-        className="text-gray-600 font-dmsans leading-none uppercase"
-        style={{ color: colors.textMuted }}
-      >
-        {label}
-      </Text>
+    <View className="bg-charcoal-900 border border-charcoal-800 p-4 flex-1 items-start justify-center rounded-2xl gap-3">
+      <View className="w-10 h-10 rounded-full items-center justify-center bg-rose-500/15">
+        <Icon size={18} color="#D63A63" />
+      </View>
+      <View>
+        <Text className="text-xl font-dmsans-bold text-charcoal-50 leading-none">
+          {value}
+        </Text>
+        <Text className="text-[11px] font-dmsans text-charcoal-500 uppercase tracking-wide mt-1">
+          {label}
+        </Text>
+      </View>
     </View>
   );
 };

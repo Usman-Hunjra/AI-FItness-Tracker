@@ -1,4 +1,3 @@
-import { useTheme } from "@/lib/theme/ThemeContext";
 import { useAppSelector } from "@/store/hooks";
 import { Tabs, useRouter } from "expo-router";
 import { Activity, Dumbbell, Home, User } from "lucide-react-native";
@@ -17,7 +16,6 @@ type IconComponent = React.ComponentType<{ size?: number; color?: string }>;
 const TabsLayout = () => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { colors, isDark } = useTheme();
   const { session, initialized } = useAppSelector((s) => s.auth);
 
   const tabBarBottom = Math.max(insets.bottom, 12) + 12;
@@ -27,33 +25,28 @@ const TabsLayout = () => {
     if (!session) router.replace("/(auth)/login");
   }, [session, initialized, router]);
 
-  const renderTabIcon = (Icon: IconComponent, props: TabIconProps) => {
-    const { color, size, focused } = props;
-
-    return (
-      <View
-        className="p-2"
-        style={{
-          borderRadius: 999,
-          backgroundColor: focused ? colors.border : "transparent",
-        }}
-      >
-        <Icon size={size} color={focused ? colors.background : color} />
-      </View>
-    );
-  };
+  const renderTabIcon = (
+    Icon: IconComponent,
+    { color, size, focused }: TabIconProps,
+  ) => (
+    <View
+      className={`p-2 rounded-full ${focused ? "bg-rose-500" : "bg-transparent"}`}
+    >
+      <Icon size={size} color={focused ? "#F5F5F6" : color} />
+    </View>
+  );
 
   return (
-    <View style={{ flex: 1 }}>
+    <View className="flex-1">
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: colors.text,
-          tabBarInactiveTintColor: colors.textFaint,
+          tabBarActiveTintColor: "#F5F5F6",
+          tabBarInactiveTintColor: "#6B6B72",
           tabBarLabel: () => null,
           tabBarHideOnKeyboard: true,
           tabBarStyle: {
-            backgroundColor: colors.inputBg,
+            backgroundColor: "#1D1D21",
             borderTopWidth: 0,
             elevation: 5,
             height: 54,
@@ -64,7 +57,8 @@ const TabsLayout = () => {
             position: "absolute",
             bottom: tabBarBottom,
             borderRadius: 30,
-            shadowOpacity: isDark ? 0 : 0.08,
+            shadowColor: "#000",
+            shadowOpacity: 0.25,
             shadowOffset: { width: 0, height: 4 },
             shadowRadius: 12,
           },

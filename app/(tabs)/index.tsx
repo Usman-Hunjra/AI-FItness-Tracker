@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { useGreeting } from "@/lib/hooks/useGreeting";
 import { usePedometer } from "@/lib/hooks/usePedometer";
 import { useWater } from "@/lib/hooks/useWater";
-import { useTheme } from "@/lib/theme/ThemeContext";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchTodayMeals } from "@/store/slices/dailyMealSlice";
 import { generateWorkoutPlan } from "@/store/slices/onboardingSlice";
@@ -45,7 +44,6 @@ const formatSteps = (steps: number): string => {
 
 const HomeScreen = () => {
   const dispatch = useAppDispatch();
-  const { colors } = useTheme();
   const router = useRouter();
   const hasTriggeredPlanRetryRef = useRef(false);
   const [workoutType, setWorkoutType] = React.useState<"home" | "gym" | null>(
@@ -168,8 +166,6 @@ const HomeScreen = () => {
       if (gymPlan) return "gym";
       return null;
     });
-    console.log("HomePlan:", homePlan?.id);
-    console.log("GymPlan:", gymPlan?.id);
   }, [homePlan, gymPlan]);
 
   useEffect(() => {
@@ -267,32 +263,15 @@ const HomeScreen = () => {
         }
       : null;
 
-  useEffect(() => {
-    console.log("Today's workout:", workoutCardData);
-  }, []);
-
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+    <SafeAreaView className="flex-1 bg-charcoal-950">
       {/* Header */}
-      <View
-        style={{
-          paddingHorizontal: 16,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
+      <View className="px-4 flex-row items-center justify-between">
         <View>
-          <Text
-            style={{ color: colors.textMuted }}
-            className="text-base font-dmsans"
-          >
+          <Text className="text-base font-dmsans text-charcoal-400">
             {greeting}
           </Text>
-          <Text
-            style={{ color: colors.text }}
-            className="text-2xl font-dmsans-bold"
-          >
+          <Text className="text-2xl font-dmsans-bold text-charcoal-50">
             {profile?.full_name || "User"}
           </Text>
         </View>
@@ -302,7 +281,7 @@ const HomeScreen = () => {
           onPress={() => router.push("/scan")}
           className="mt-0"
         >
-          <Plus color={colors.text} size={24} />
+          <Plus color="#F5F5F6" size={24} />
         </Button>
       </View>
 
@@ -311,14 +290,7 @@ const HomeScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* Calorie ring */}
-        <View
-          style={{
-            paddingHorizontal: 16,
-            marginTop: 32,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+        <View className="px-4 mt-8 items-center justify-center">
           <CalorieRing goal={calorieGoal} intake={macroCalories} size={255} />
         </View>
 
@@ -353,74 +325,34 @@ const HomeScreen = () => {
         </View>
 
         {/* Divider */}
-        <View
-          style={{
-            marginHorizontal: "auto",
-            marginVertical: 32,
-            width: 128,
-            height: 2,
-            borderRadius: 999,
-            backgroundColor: colors.border,
-          }}
-        />
+        <View className="self-center my-8 w-32 h-0.5 rounded-full bg-charcoal-700" />
 
-        <View
-          style={{
-            paddingHorizontal: 16,
-            marginBottom: 12,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
+        <View className="px-4 mb-3 flex-row items-center justify-between">
           <View>
-            <Text
-              style={{ color: colors.text }}
-              className="text-2xl font-dmsans-bold leading-none"
-            >
-              Today's Workout
+            <Text className="text-2xl font-dmsans-bold leading-none text-charcoal-50">
+              Today&apos;s Workout
             </Text>
-            <Text
-              style={{ color: colors.textMuted, marginTop: 2 }}
-              className="text-sm font-dmsans"
-            >
+            <Text className="text-sm font-dmsans mt-0.5 text-charcoal-400">
               {day}
             </Text>
           </View>
           <Link href={"/workouts"} asChild>
-            <Button variant="ghost" size="sm" className="mt-0 ">
+            <Button variant="ghost" size="sm" className="mt-0">
               <View className="flex-row items-center gap-1">
-                <Text className="font-dmsans">Show All</Text>
-                <ArrowRight size={24} color={colors.text} strokeWidth={1.5} />
+                <Text className="font-dmsans text-rose-400">Show All</Text>
+                <ArrowRight size={20} color="#E35F82" strokeWidth={1.5} />
               </View>
             </Button>
           </Link>
         </View>
 
-        <View style={{ paddingHorizontal: 16 }}>
+        <View className="px-4">
           {isRestDay ? (
-            <View
-              style={{
-                width: "100%",
-                height: 160,
-                borderWidth: 2,
-                borderRadius: 16,
-                alignItems: "center",
-                justifyContent: "center",
-                borderColor: colors.borderMuted,
-                backgroundColor: colors.card,
-              }}
-            >
-              <Text
-                style={{ color: colors.textMuted }}
-                className="font-dmsans text-lg"
-              >
+            <View className="w-full h-40 border-2 rounded-2xl items-center justify-center border-charcoal-700 bg-charcoal-900">
+              <Text className="font-dmsans text-lg text-charcoal-300">
                 Rest Day
               </Text>
-              <Text
-                style={{ color: colors.textFaint, marginTop: 4 }}
-                className="font-dmsans text-sm"
-              >
+              <Text className="font-dmsans text-sm mt-1 text-charcoal-500">
                 Recovery is part of the plan.
               </Text>
             </View>
@@ -433,22 +365,8 @@ const HomeScreen = () => {
               exercisesCount={workoutCardData.exercisesCount}
             />
           ) : (
-            <View
-              style={{
-                width: "100%",
-                height: 160,
-                borderWidth: 2,
-                borderRadius: 16,
-                alignItems: "center",
-                justifyContent: "center",
-                borderColor: colors.borderMuted,
-                backgroundColor: colors.card,
-              }}
-            >
-              <Text
-                style={{ color: colors.textMuted }}
-                className="font-dmsans text-sm"
-              >
+            <View className="w-full h-40 border-2 rounded-2xl items-center justify-center border-charcoal-700 bg-charcoal-900">
+              <Text className="font-dmsans text-sm text-charcoal-400">
                 No workout scheduled for today.
               </Text>
             </View>

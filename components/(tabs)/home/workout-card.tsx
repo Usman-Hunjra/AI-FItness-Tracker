@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { useTheme } from "@/lib/theme/ThemeContext";
 import { Link } from "expo-router";
-import { Clock, Dumbbell } from "lucide-react-native";
+import { ArrowRight, Clock, Dumbbell } from "lucide-react-native";
 import React from "react";
 import { Image, Text, View } from "react-native";
 
@@ -21,44 +20,35 @@ const WorkoutCard = ({
   duration,
   exercisesCount,
 }: Workout) => {
-  const { colors } = useTheme();
-
   return (
-    <View
-      className="bg-white w-full p-6 rounded-3xl border-2 border-black flex-row items-center"
-      style={{ backgroundColor: colors.inputBg, borderColor: colors.border }}
-    >
-      <View className="w-20 h-20">
-        <Image source={image} className="w-full h-full" resizeMode="contain" />
+    <View className="w-full rounded-3xl bg-charcoal-900 border border-charcoal-800 overflow-hidden">
+      <View className="w-full h-36 bg-charcoal-800">
+        <Image source={image} className="w-full h-full" resizeMode="cover" />
       </View>
-      <View className="flex-1 ml-4 gap-2">
+
+      <View className="p-5 gap-3">
         <Text
-          className="text-2xl font-dmsans-bold"
-          style={{ color: colors.text }}
+          className="text-xl font-dmsans-bold text-charcoal-50"
           numberOfLines={2}
         >
           {title}
         </Text>
-        <View className="flex-row items-center gap-3">
-          <View className="flex-row items-center gap-1">
-            <Clock size={13} color={colors.textMuted} />
-            <Text
-              className="text-xs text-gray-500 font-medium font-dmsans"
-              style={{ color: colors.textMuted }}
-            >
+
+        <View className="flex-row items-center gap-4">
+          <View className="flex-row items-center gap-1.5">
+            <Clock size={14} color="#8E8E96" />
+            <Text className="text-xs font-dmsans text-charcoal-400">
               {duration}
             </Text>
           </View>
-          <View className="flex-row items-center gap-1">
-            <Dumbbell size={13} color={colors.textMuted} />
-            <Text
-              className="text-xs text-gray-500 font-dmsans"
-              style={{ color: colors.textMuted }}
-            >
-              {exercisesCount} EXERCISES
+          <View className="flex-row items-center gap-1.5">
+            <Dumbbell size={14} color="#8E8E96" />
+            <Text className="text-xs font-dmsans text-charcoal-400 uppercase tracking-wide">
+              {exercisesCount} exercises
             </Text>
           </View>
         </View>
+
         <Link
           href={{
             pathname: "/workouts/[id]",
@@ -66,8 +56,11 @@ const WorkoutCard = ({
           }}
           asChild
         >
-          <Button>
-            <Text className="text-white font-dmsans text-base">Start Now</Text>
+          <Button className="mt-1 bg-rose-500 rounded-xl flex-row items-center justify-center gap-2 active:bg-rose-600">
+            <Text className="text-charcoal-50 font-dmsans-bold text-base">
+              Start Now
+            </Text>
+            <ArrowRight size={16} color="#F5F5F6" />
           </Button>
         </Link>
       </View>
